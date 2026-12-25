@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070d1d" />
+    <meta name="description" content="雨夜便利店街角 —— 可自由探索的三渲二日式雨夜街角，与千駄ヶ谷篠一起走进这场雨。" />
+    <title>雨夜便利店 · あまやどりマート</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1b36'/%3E%3Cpath d='M32 12c-10 0-18 8-18 18h36c0-10-8-18-18-18z' fill='%2353e3cf'/%3E%3Cpath d='M32 30v18c0 4 6 4 6-1' stroke='%23fff1d2' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-hxip7LSF.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DCzBhban.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="雨夜便利店街角三维场景"></canvas>
+
+      <!-- 载入界面 -->
+      <section id="loader" class="screen">
+        <div class="loader-inner">
+          <div class="loader-mark">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-opacity=".22" />
+              <path d="M12 33c0-11 9-20 20-20s20 9 20 20H12z" fill="currentColor" />
+              <path d="M32 33v16c0 4.8 7.4 5 7.4-1.2" fill="none" stroke="#fff3d6" stroke-width="3.6" stroke-linecap="round" />
+              <path d="M32 7v6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="loader-kicker">AMAYADORI MART · 雨夜町三丁目</p>
+          <h2 class="loader-title">雨夜便利店</h2>
+          <p class="loader-sub" id="loader-status">正在点亮街角的灯……</p>
+          <div class="loader-track"><i id="loader-bar"></i></div>
+          <div class="loader-meta"><span id="loader-pct">0%</span><span>雨の夜、街角の灯り</span></div>
+        </div>
+      </section>
+
+      <!-- 开场界面 -->
+      <section id="intro" class="screen is-hidden" aria-label="开场">
+        <div class="intro-shade"></div>
+        <div class="intro-grain"></div>
+        <div class="intro-top">
+          <div class="mini-brand">
+            <span class="mini-brand-mark">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M10 34c0-12 10-22 22-22s22 10 22 22H10z" fill="currentColor" />
+                <path d="M32 34v17c0 5 8 5.2 8-1.2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="mini-brand-text"><b>あまやどりマート</b><i>AMAYADORI MART · 24H</i></span>
+          </div>
+          <div class="intro-weather"><span class="rain-dot"></span>雨夜町三丁目 · 23:47 · 小雨</div>
+        </div>
+
+        <div class="intro-content">
+          <p class="intro-kicker"><span></span>RAINY NIGHT CORNER / 2026</p>
+          <h1 class="intro-title">
+            <span class="title-main">雨夜便利店</span>
+            <span class="title-sub">あまやどりマート</span>
+          </h1>
+          <p class="intro-poem">雨还在下，电车早已驶过最后一班。<br />街角那盏灯，还亮着。</p>
+          <div class="intro-actions">
+            <button id="btn-start" class="btn-primary" type="button">
+              <span class="btn-primary-label">走进这场雨</span>
+              <span class="btn-primary-sub">推开玻璃门 · 开始漫步</span>
+              <span class="btn-primary-arrow">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </button>
+            <div class="intro-hints">
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 漫步</span>
+              <span><kbd>Shift</kbd> 小跑</span>
+              <span><kbd>Space</kbd> 跳跃</span>
+              <span><kbd>E</kbd> 互动</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="intro-foot">
+          <div class="intro-chapters">
+            <span class="is-active">01 抵达街角</span>
+            <span>02 推门进店</span>
+            <span>03 雨夜漫步</span>
+          </div>
+          <div class="intro-credit">VRM · 千駄ヶ谷 篠 / CC0</div>
+        </div>
+      </section>
+
+      <!-- 游戏 HUD -->
+      <div id="hud" class="is-hidden">
+        <header class="hud-top">
+          <div class="hud-brand glass">
+            <span class="hud-brand-mark">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M10 34c0-12 10-22 22-22s22 10 22 22H10z" fill="currentColor" />
+                <path d="M32 34v17c0 5 8 5.2 8-1.2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="hud-brand-text"><b>あまやどりマート</b><i>雨夜町三丁目店</i></span>
+          </div>
+          <div class="hud-actions">
+            <div class="weather-chip glass">
+              <span class="weather-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 15.5a4 4 0 0 1 .4-8 5.4 5.4 0 0 1 10.3 1.5 3.3 3.3 0 0 1-.6 6.5H7z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.5 18.2l-1 2.2M12.5 18.2l-1 2.2M16.5 18.2l-1 2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              </span>
+              <span class="weather-text"><b>小雨</b><i>18°C · 23:47</i></span>
+            </div>
+            <button id="btn-sound" class="icon-btn glass is-on" type="button" aria-label="雨声开关" title="雨声开关">
+              <svg class="ico-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.3l4.2 3.4V6.1L7.3 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.8 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="ico-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.3l4.2 3.4V6.1L7.3 9.5H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 9.5l4 5M19.5 9.5l-4 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <button id="btn-photo" class="icon-btn glass" type="button" aria-label="拍照模式" title="拍照模式 (P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.4-2h7.2l1.4 2h3v10H4v-10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.3" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <button id="btn-overview" class="icon-btn glass" type="button" aria-label="俯瞰底座全景" aria-pressed="false" title="俯瞰底座全景 (V)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 7.3 17 10l-5 2.7L7 10l5-2.7zM7 13.7l5 2.7 5-2.7" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="btn-help" class="icon-btn glass" type="button" aria-label="操作说明" title="操作说明">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.4 2.2c-.8.4-1.1.9-1.1 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.4" r=".9" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <aside class="zone-card">
+          <span class="zone-line"></span>
+          <div>
+            <p class="zone-eyebrow" id="zone-eyebrow">NOW EXPLORING</p>
+            <p class="zone-name" id="zone-name">街角 · 雨夜</p>
+            <p class="zone-sub" id="zone-sub">雨夜町三丁目 · あまやどりマート前</p>
+          </div>
+        </aside>
+
+        <div id="interact-prompt" class="interact-prompt glass">
+          <span class="interact-key" id="interact-key">E</span>
+          <span class="interact-label" id="interact-label">互动</span>
+        </div>
+
+        <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+        <div class="desktop-hints glass">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><em>移动</em></span>
+          <span><kbd>Shift</kbd><em>小跑</em></span>
+          <span><kbd>Space</kbd><em>跳跃</em></span>
+          <span><kbd>E</kbd><em>互动</em></span>
+          <span><kbd>V</kbd><em>底座全景</em></span>
+          <span class="hint-drag"><i></i><em>拖动旋转视角 · 滚轮缩放</em></span>
+        </div>
+
+        <div id="overview-hint" class="overview-hint glass" role="status">
+          <i></i>
+          <span class="ov-desktop">底座全景 · 拖动环绕 · 滚轮缩放 · <kbd>V</kbd> 返回</span>
+          <span class="ov-mobile">底座全景 · 单指环绕 · 双指缩放 · 再点右上角返回</span>
+        </div>
+
+        <!-- 手机端控制 -->
+        <div class="mobile-controls" aria-label="触屏操作">
+          <div id="joystick" class="joystick">
+            <div class="joystick-ring"></div>
+            <div id="joystick-knob" class="joystick-knob"></div>
+            <span class="joystick-label">移动</span>
+          </div>
+          <div class="touch-actions">
+            <button id="touch-interact" class="touch-btn touch-interact" type="button"><span>互动</span></button>
+            <button id="touch-run" class="touch-btn touch-run" type="button"><span>小跑</span></button>
+            <button id="touch-jump" class="touch-btn touch-jump" type="button"><span>跳跃</span></button>
+          </div>
+        </div>
+
+        <button id="btn-photo-exit" class="photo-exit glass" type="button">退出拍照模式 <kbd>P</kbd></button>
+        <div class="photo-caption" id="photo-caption">
+          <b>雨夜便利店</b><span>AMAYADORI MART · 雨夜町三丁目</span>
+        </div>
+      </div>
+
+      <!-- 帮助弹窗 -->
+      <div id="help-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-label="操作说明">
+        <div class="modal-backdrop" data-close-help></div>
+        <div class="modal-card glass">
+          <button class="modal-close" id="btn-help-close" type="button" aria-label="关闭">×</button>
+          <p class="modal-kicker">HOW TO WANDER · STREET MAP</p>
+          <h3>雨夜漫步指南</h3>
+          <div class="help-layout">
+            <figure class="help-map">
+              <img src="./textures/street-guide.png" alt="雨夜町三丁目街角导览图：便利店、小巷、自动贩卖机、公告栏、斑马线与街对面的洗衣房和干洗店" loading="lazy" />
+              <figcaption><span>街角导览图</span><i>雨夜町三丁目 · 散步手帖</i></figcaption>
+            </figure>
+            <div class="help-side">
+              <div class="help-grid">
+                <div class="help-item">
+                  <span class="help-ico">⇧</span>
+                  <div><b>移动</b><p>电脑：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键；手机：左下虚拟摇杆。移动方向跟随镜头。</p></div>
+                </div>
+                <div class="help-item">
+                  <span class="help-ico">⌁</span>
+                  <div><b>奔跑 / 跳跃</b><p>按住 <kbd>Shift</kbd> 小跑，<kbd>Space</kbd> 跳跃；手机点按「小跑」切换、「跳跃」起跳。</p></div>
+                </div>
+                <div class="help-item">
+                  <span class="help-ico">◎</span>
+                  <div><b>镜头</b><p>按住画面拖动旋转，滚轮 / 双指缩放。按 <kbd>V</kbd> 或点右上角全景按钮，可俯瞰整块正方形底座；镜头会自动避开墙壁。</p></div>
+                </div>
+                <div class="help-item">
+                  <span class="help-ico">✦</span>
+                  <div><b>探索</b><p>走近自动门即可进店。靠近自动贩卖机、公告栏、小猫、关东煮柜台时会出现互动提示。</p></div>
+                </div>
+              </div>
+              <div class="help-foot">
+                <span><kbd>E</kbd> 互动</span><span><kbd>P</kbd> 拍照模式</span><span><kbd>V</kbd> 底座全景</span><span><kbd>R</kbd> 回到店门口</span><span><kbd>M</kbd> 雨声</span><span><kbd>Esc</kbd> 关闭</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景内悬浮标签：拍照模式隐藏 -->
+      <div id="fade-layer"></div>
+    </div>
+
+  </body>
+</html>
