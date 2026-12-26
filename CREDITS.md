@@ -11,7 +11,7 @@
 ### HDRI 天空
 | 素材 | 作者 | 来源 | 本地文件 |
 |---|---|---|---|
-| Table Mountain 1 (Pure Sky) — 2K HDR | Greg Zaal、Jarod Guest（天空编辑） | <https://polyhaven.com/a/table_mountain_1_puresky> | `public/arena/hdri/table_mountain_1_puresky_2k.hdr` |
+| Table Mountain 1 (Pure Sky) — 1K HDR | Greg Zaal、Jarod Guest（天空编辑） | <https://polyhaven.com/a/table_mountain_1_puresky> | `public/arena/hdri/table_mountain_1_puresky_1k.hdr` |
 
 ### PBR 材质
 | 素材 | 作者 | 来源 | 本地文件（WebP 重编码，1024px） |
